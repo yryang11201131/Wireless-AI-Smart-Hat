@@ -1,202 +1,305 @@
 # Wireless AI Smart Hat for Hearing-Impaired Users
 
-## 無線 AI 聽損智慧帽
+# Wireless AI Smart Hat for Hearing-Impaired Users
 
-Wireless AI Smart Hat is a Raspberry Pi-based wearable assistive system designed to convert important auditory information into visual information for hearing-impaired users.
+[![Journal](https://img.shields.io/badge/Journal-Electronics%202026-blue)](https://doi.org/10.3390/electronics15235616)
+[![Publication](https://img.shields.io/badge/Publication-Published-success)](https://doi.org/10.3390/electronics15235616)
+[![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%205-red)](https://www.raspberrypi.com/)
+[![AI](https://img.shields.io/badge/AI-Edge%20Computing-orange)]()
+[![License](https://img.shields.io/badge/License-CC%20BY%204.0-green)](https://creativecommons.org/licenses/by/4.0/)
 
-The system integrates real-time speech recognition, hazardous environmental sound recognition, sound-source direction estimation, OLED display, and LED direction indicators. By processing audio directly on the Raspberry Pi, the system can operate without continuously transmitting audio to cloud services.
+## Official Journal Publication
 
----
+This project has been officially published in *Electronics* (MDPI), Volume 15, Issue 23, Article 5616, on November 30, 2026.
+
+**Implementation of Visual Speech Assistance for Hearing-Impaired Users Using a Raspberry Pi-Based Smart Hat**
+
+- Journal: Electronics
+- Publication Date: November 30, 2026
+- Accepted Date: November 17, 2026
+- Volume: 15
+- Issue: 23
+- Article Number: 5616
+- DOI: https://doi.org/10.3390/electronics15235616
+- Article: https://www.mdpi.com/2079-9292/15/23/5616
+- License: CC BY 4.0
 
 ## Project Overview
 
-Hearing-impaired users may encounter difficulties in understanding speech, noticing important environmental sounds, and identifying the direction of sound sources.
+Wireless AI Smart Hat is a wearable visual assistance system designed to help individuals with hearing loss access speech information and recognize important environmental sounds.
 
-This project aims to reduce these information gaps by converting auditory information into visual feedback.
+The system integrates automatic speech recognition (ASR), acoustic event detection (AED), and direction-of-arrival (DoA) estimation into a Raspberry Pi-based edge computing platform.
 
-The system provides:
+By converting auditory information into visual feedback through an OLED display and LED indicators, the system provides an alternative way to perceive spoken conversations and environmental warning sounds.
 
-- Real-time speech subtitles
-- Hazardous sound recognition
-- Sound-source direction estimation
-- OLED visual warnings
-- LED direction indicators
-- Edge AI processing on Raspberry Pi
-- Offline operation
-
----
+All AI processing is performed locally, enabling offline operation without continuous cloud connectivity.
 
 ## System Architecture
 
 ![System Architecture](docs/system_architecture.png)
 
-The Raspberry Pi serves as the main edge-computing platform and integrates speech recognition, environmental sound recognition, sound-source direction estimation, and visual feedback modules.
+The proposed system consists of three main processing modules:
 
----
+1. Automatic Speech Recognition (ASR)
+2. Hazardous Environmental Sound Detection
+3. Direction-of-Arrival (DoA) Estimation
 
-## System Flowchart
+The processed results are integrated through a synchronization and display management mechanism before being presented to the user.
 
-![System Flowchart](docs/system_flowchart.jpg)
+## Main Features
 
-The system continuously captures environmental audio through the microphone array.
+### 1. Offline Speech Recognition
 
-Speech and environmental sounds are processed by different AI modules, while the sound-source direction is estimated simultaneously. The results are then converted into visual information and displayed through the OLED and LED indicators.
+The published system uses Sherpa as its offline speech recognition engine.
 
----
+- Streaming speech recognition
+- Local edge inference
+- Real-time subtitle generation
+- OLED text display
+- Reduced dependence on network connectivity
 
-## Main Functions
-
-### 1. Real-Time Speech Recognition
-
-The system uses Whisper through whisper.cpp to convert spoken audio into real-time text subtitles.
-
-The speech recognition module runs locally on the Raspberry Pi, reducing dependence on network connectivity and cloud services.
-
----
-
-### 2. Hazardous Environmental Sound Recognition
+### 2. Hazardous Environmental Sound Detection
 
 YAMNet is used to classify environmental sounds.
 
-The current system focuses on several important sound categories, including:
+Four target categories are evaluated:
 
-- Alarm / Siren
-- Vehicle Horn
+- Alarm
+- Car Horn
 - Dog Bark
-- Background Sound
+- Background
 
-When an important sound event is detected, the system generates a visual warning for the user.
+The system generates visual warnings when potentially hazardous sounds are detected.
 
----
+### 3. Sound Source Localization
 
-### 3. Sound-Source Direction Estimation
+The system uses microphone-array signals and a TDoA-based localization method.
 
-The ReSpeaker USB microphone array is used to estimate the Direction of Arrival (DoA) of incoming sound.
+GCC-PHAT is applied to estimate the time difference of arrival between microphone signals.
 
-The detected sound direction is converted into user-friendly direction information such as:
+The 360-degree horizontal plane is divided into eight directional regions:
 
 - Front
+- Front-Left
 - Left
+- Back-Left
+- Back
+- Back-Right
 - Right
+- Front-Right
 
-LED indicators are used to provide an intuitive direction cue.
+### 4. Synchronization and Display Management
 
----
+A multithreaded synchronization mechanism is implemented to coordinate concurrent AI inference.
 
-### 4. OLED Visual Display
+The system incorporates:
 
-The SSD1322 OLED display provides visual information including:
+- Dynamic inference scheduling
+- CPU resource management
+- Recognition-result synchronization
+- Hazard-alert display priority
+- Automatic subtitle and warning display management
 
-- Speech subtitles
-- Hazardous sound warnings
-- Sound-source direction information
+Hazardous sound alerts receive higher display priority than ordinary speech subtitles.
 
----
+## Hardware Configuration
 
-### 5. LED Direction Indicators
+The experimental platform described in the published article includes:
 
-LED indicators provide additional visual feedback for sound direction.
+| Component | Specification |
+|---|---|
+| Main Computer | Raspberry Pi 5 |
+| Memory | 16 GB RAM |
+| Microphone | ReSpeaker 4-Mic Array |
+| Display | SSD1322 OLED |
+| Direction Indicators | 4 LEDs |
+| Operating System | 64-bit Linux |
+| Audio Processing | Multichannel Audio Input |
+| Power | Portable Power Bank |
 
-When an important environmental sound is detected, the LED indicators show the approximate direction of the sound source.
+All hardware components are integrated into a wearable baseball-cap design.
 
----
+## Experimental Results
 
-## Hardware
+### 1. Speech Recognition Comparison
 
-The current prototype includes:
+Four offline speech recognition models were evaluated on Raspberry Pi 5.
 
-- Raspberry Pi 4B
-- ReSpeaker USB Microphone Array
-- SSD1322 OLED Display
-- LED Indicators
-- Portable Power Supply
-- Wearable Hat Prototype
+| Model | CER (%) | TWAIT (s) |
+|---|---:|---:|
+| Sherpa | **1.18** | **0.375** |
+| Vosk | 8.53 | 0.662 |
+| Faster-Whisper (medium) | 2.06 | 18.659 |
+| Whisper (medium) | 2.35 | 36.679 |
 
----
+Sherpa achieved the lowest Character Error Rate (CER) and the shortest Time-Weighted Average Inference Time (TWAIT) among the evaluated models.
 
-## Software and AI Models
+### 2. Noise Robustness Evaluation
 
-### Whisper
+Sherpa and Vosk were evaluated under different background noise conditions.
 
-Whisper is an automatic speech recognition model developed by OpenAI.
+The experiments included:
 
-In this project, Whisper is used to convert spoken audio into text.
+- Babble Noise
+- F16 Noise
+- Factory Noise
+- Street Noise
+- White Noise
 
-Official repository:
+Three signal-to-noise ratio (SNR) conditions were tested:
 
-https://github.com/openai/whisper
+- 10 dB
+- 5 dB
+- 0 dB
 
----
+The results demonstrated that Sherpa maintained substantially lower character error rates than Vosk under noisy conditions.
 
-### whisper.cpp
+### 3. Environmental Sound Recognition
 
-whisper.cpp is a lightweight C/C++ implementation of Whisper suitable for edge devices such as Raspberry Pi.
+YAMNet was evaluated using 440 real-world environmental audio recordings.
 
-Official repository:
+| Sound Category | Recognition Accuracy |
+|---|---:|
+| Alarm | 90.0% |
+| Car Horn | 89.4% |
+| Dog Bark | 93.1% |
+| Background | 98.4% |
 
-https://github.com/ggml-org/whisper.cpp
+### 4. Confidence Threshold Analysis
 
----
+Different confidence thresholds were evaluated to investigate the trade-off between detection precision and recall.
 
-### YAMNet
+| Threshold | Accuracy | Macro F1 |
+|---|---:|---:|
+| **0.10** | **92.50%** | **92.46%** |
+| 0.20 | 90.00% | 91.00% |
+| 0.30 | 87.50% | 89.70% |
 
-YAMNet is an audio event classification model based on MobileNet and trained using AudioSet.
+The threshold of 0.10 achieved the highest overall accuracy and macro F1 score.
 
-In this project, YAMNet is used for environmental sound recognition.
+### 5. Hardware Performance
 
-Official source:
+The integrated system was evaluated under concurrent execution of speech recognition, environmental sound detection, and DoA estimation.
 
-https://www.tensorflow.org/hub/tutorials/yamnet
+| Evaluation Metric | Result |
+|---|---:|
+| Average CPU Temperature | 47.32 °C |
+| Maximum CPU Temperature | 50.50 °C |
+| Average CPU Utilization | 24.01% |
+| Average Memory Usage | 2936.08 MB |
+| Speech Recognition Latency | 0.451 s |
+| Hazardous Sound Alert Latency | 0.015 s |
+| DoA Indication Latency | 0.491 s |
+| Average Power Consumption | 2.77 W |
 
----
+No thermal throttling was observed during the reported experiment.
+
+### 6. User Experience Evaluation
+
+A usability evaluation was conducted with 33 individuals with hearing loss.
+
+The questionnaire covered four dimensions:
+
+- Subtitle Readability
+- Sound Localization
+- Wearing Comfort
+- Overall Usability
+
+The adapted SUS-transformed score was:
+
+**65.15 ± 10.82**
+
+The results indicated relatively positive evaluations of subtitle readability and overall system operation, while wearing comfort remains an important area for improvement.
 
 ## Prototype
 
-![Prototype](docs/prototype.jpg)
+![Smart Hat Prototype](docs/prototype.jpg)
 
-The AI modules, microphone array, OLED display, LEDs, and Raspberry Pi are integrated into a wearable smart-hat prototype.
-
----
+The prototype integrates the Raspberry Pi, microphone array, OLED display, and LED direction indicators into a wearable hat.
 
 ## OLED Demonstration
 
-![OLED Display Demo](docs/oled_demo.png)
+![OLED Display](docs/oled_demo.png)
 
-The OLED display presents real-time speech subtitles and environmental warning information.
-
----
+The OLED provides visual subtitles and environmental warning messages.
 
 ## LED Direction Demonstration
 
-![LED Direction Demo](docs/led_direction_demo.jpg)
+![LED Direction](docs/led_direction_demo.jpg)
 
-LED indicators provide visual cues corresponding to the estimated sound-source direction.
+LED indicators provide directional visual feedback corresponding to the estimated sound-source location.
 
----
-
-## Project Structure
+## Repository Structure
 
 ```text
 Wireless-AI-Smart-Hat/
+│
 ├── docs/
 │   ├── README.md
-│   ├── led_direction_demo.jpg
-│   ├── oled_demo.png
-│   ├── prototype.jpg
+│   ├── TROUBLESHOOTING.md
 │   ├── system_architecture.png
-│   └── system_flowchart.jpg
+│   ├── system_flowchart.jpg
+│   ├── prototype.jpg
+│   ├── oled_demo.png
+│   └── led_direction_demo.jpg
+│
+├── experiments/
+│   ├── ASR/
+│   ├── DoA/
+│   └── YAMNet/
+│
+├── results/
+│   ├── ASR/
+│   ├── DoA/
+│   └── YAMNet/
 │
 ├── src/
+│   ├── ASR/
+│   ├── DoA/
 │   ├── Integrated_System/
-│   │   ├── README.md
-│   │   ├── vistra_main.py
-│   │   ├── yamnet.tflite
-│   │   └── yamnet_class_map.csv
-│   │
+│   ├── OLED/
 │   └── YAMNet/
-│       └── yamnet_fourclass_evaluation.py
 │
 ├── .gitignore
 ├── LICENSE
-├── README.md
-└── requirements.txt
+├── requirements.txt
+└── README.md
+```
+
+Note: The currently tracked source code includes earlier development and evaluation implementations. The complete Sherpa-based journal implementation and its corresponding reproducibility materials will be documented separately as they are added.
+
+## Research Contributions
+
+The major contributions of this research include:
+
+1. A fully offline wearable AI assistance system deployed on Raspberry Pi 5.
+2. Integration of speech recognition, hazardous sound detection, and sound-source localization.
+3. A confidence-based synchronization and display arbitration mechanism.
+4. Evaluation of speech recognition performance under different noise conditions.
+5. Experimental validation of environmental sound recognition and hardware performance.
+6. Usability evaluation involving 33 individuals with hearing loss.
+
+## Future Improvements
+
+- Improving wearable comfort and weight distribution.
+- Enhancing hazardous sound detection in complex outdoor environments.
+- Improving sound-source localization accuracy.
+- Optimizing real-time inference and resource scheduling.
+- Expanding environmental sound categories.
+- Improving long-term battery performance.
+
+## Citation
+
+If you use this project in academic research, please cite the following publication:
+
+Lu, C.-T., Yang, H.-Y., Wang, Z.-W., Yang, Y.-R., Huang, C.-W., Lu, Y.-Y., Lin, Y.-T., Hsu, A.-C., Wu, T.-Y., Chen, Y.-J., & Tsai, Y.-Y. (2026). Implementation of Visual Speech Assistance for Hearing-Impaired Users Using a Raspberry Pi-Based Smart Hat. *Electronics, 15*(23), 5616.
+
+https://doi.org/10.3390/electronics15235616
+
+## Acknowledgment
+
+This research was supported by the National Science and Technology Council (NSTC), Taiwan, under Grant NSTC 115-2637-E-035-008.
+
+---
+
+**Official Publication:** [Electronics 2026, 15(23), 5616](https://doi.org/10.3390/electronics15235616)

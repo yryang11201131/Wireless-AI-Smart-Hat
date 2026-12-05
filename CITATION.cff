@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this software or research, please cite the following article."
+type: software
+title: "Wireless AI Smart Hat for Hearing-Impaired Users"
+authors:
+  - family-names: Lu
+    given-names: Ching-Ta
+  - family-names: Yang
+    given-names: Hao-Yu
+  - family-names: Wang
+    given-names: Zhong-Wei
+  - family-names: Yang
+    given-names: Yun-Ruei
+  - family-names: Huang
+    given-names: Chih-Wei
+  - family-names: Lu
+    given-names: Yen-Yu
+  - family-names: Lin
+    given-names: Yun-Ting
+  - family-names: Hsu
+    given-names: An-Chi
+  - family-names: Wu
+    given-names: Tai-Ying
+  - family-names: Chen
+    given-names: Yen-Ju
+  - family-names: Tsai
+    given-names: Yuan-Yu
+repository-code: "https://github.com/yryang11201131/Wireless-AI-Smart-Hat"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Implementation of Visual Speech Assistance for Hearing-Impaired Users Using a Raspberry Pi-Based Smart Hat"
+  authors:
+    - family-names: Lu
+      given-names: Ching-Ta
+    - family-names: Yang
+      given-names: Hao-Yu
+    - family-names: Wang
+      given-names: Zhong-Wei
+    - family-names: Yang
+      given-names: Yun-Ruei
+    - family-names: Huang
+      given-names: Chih-Wei
+    - family-names: Lu
+      given-names: Yen-Yu
+    - family-names: Lin
+      given-names: Yun-Ting
+    - family-names: Hsu
+      given-names: An-Chi
+    - family-names: Wu
+      given-names: Tai-Ying
+    - family-names: Chen
+      given-names: Yen-Ju
+    - family-names: Tsai
+      given-names: Yuan-Yu
+  journal: Electronics
+  volume: 15
+  issue: 23
+  year: 2026
+  article-number: 5616
+  doi: "10.3390/electronics15235616"
